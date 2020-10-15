@@ -9,6 +9,10 @@
   
 * 轉換字串陣列成為整數陣列 Convert string Array to integer Array
 >> arr_IntArray = `Array.ConvertAll( arr_StringArray, Function(x) CInt(x.trim) )`   
+  
+* 取得整數陣列中的最大值/最小值    
+>> int_Max = arr_IntArray.Max  
+>> int_Min = arr_IntArray.Min 
     
 * 陣列反序 Reverse an Array
 >> arr_Variable = `arr_Variable.Reverse().ToArray`  
