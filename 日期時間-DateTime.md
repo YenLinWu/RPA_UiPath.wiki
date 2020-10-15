@@ -22,7 +22,7 @@
 2. 系統執行日的前一個月 e.g. 2020/11/12 => 10  
 >> str_LastMonth = Now.AddMonths(-1).ToString("MM") 
   
-3. 系統執行日的前一個月月底(民國年月日) e.g. 2020/11/12 => 20201031 或 1091031    
+3. 系統執行日的前一個月月底 e.g. 2020/11/12 => 20201031 或 1091031    
 >> 西元年月日 str_LastMonthEnd = `Now.AddDays( -Now.Day ).ToString("yyyyMMdd")`   
 >> 民國年月日 str_LastMonthEnd = `New Datetime( Now.Year-1911, Now.Month, 1 ).AddDays(-1).ToString("yyyMMdd")` 
   
