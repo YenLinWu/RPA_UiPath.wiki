@@ -16,24 +16,24 @@
 * 實作範例  
   
 1. 系統執行日的前一年(民國年) e.g. 2020/11/12 => 108    
->> str_LastYear = `Convert.ToString( now.Date.Year-1912 )`   
->> str_LastYear = `Convert.ToString( now.Date.AddYears(-1).Year -1911 )`  
+>> str_LastYear = `Convert.ToString( Now.Year-1912 )`   
+>> str_LastYear = `Convert.ToString( Now.AddYears(-1).Year -1911 )`  
 
 2. 系統執行日的前一個月 e.g. 2020/11/12 => 10  
->> str_LastMonth = now.Date.AddMonths(-1).ToString("MM") 
+>> str_LastMonth = Now.AddMonths(-1).ToString("MM") 
   
-3. 系統執行日的前一個月月底(民國年月日) e.g. 2020/11/12 => 20191031 或 1081031    
+3. 系統執行日的前一個月月底(民國年月日) e.g. 2020/11/12 => 20201031 或 1091031    
 >> 西元年月日 str_LastMonthEnd = `Now.AddDays( -Now.Day ).ToString("yyyyMMdd")`   
->> 民國年月日 str_LastMonthEnd = `New Datetime( now.Date.Year-1911, now.Date.Month, 1 ).AddDays(-1).ToString("yyyMMdd")` 
+>> 民國年月日 str_LastMonthEnd = `New Datetime( Now.Year-1911, Now.Month, 1 ).AddDays(-1).ToString("yyyMMdd")` 
   
 4. 系統執行日的前一年元月 1日(民國年月) e.g. 2020/11/12 => 1080101  
->> str_LastYearFirstDate = `New Datetime( now.Date.Year-1912, 1, 1 ).ToString("yyyMMdd")`  
+>> str_LastYearFirstDate = `New Datetime( Now.Year-1912, 1, 1 ).ToString("yyyMMdd")`  
   
 5. 系統執行日的前一年當月 1日(民國年月日) e.g. 2020/11/12 => 1081101  
->> str_LastThisMonthBegin = `New Datetime( now.Date.Year-1912, now.Date.Month, 1 ).ToString("yyyMMdd")`  
+>> str_LastThisMonthBegin = `New Datetime( Now.Year-1912, Now.Month, 1 ).ToString("yyyMMdd")`  
   
 6. 系統執行日的前一年 12月 31日(民國年月日) e.g. 2020/11/12 => 1091231  
->> str_LastYearEnd = `New Datetime( now.Date.Year-1912, 12, 31 ).ToString("yyyMMdd")`  
+>> str_LastYearEnd = `New Datetime( Now.Year-1912, 12, 31 ).ToString("yyyMMdd")`  
   
 
  
