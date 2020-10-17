@@ -20,7 +20,8 @@
 >> 最大值 int_Max = `arr_IntArray.Max`  
 >> 最小值 int_Min = `arr_IntArray.Min` 
     
-* 陣列反序 Reverse an Array
+* 陣列反序 Reverse an Array   
+e.g. { "A", "B", "C", "D" } 陣列轉成 { "D", "C", "B", "A" } 陣列  
 >> arr_Variable = `arr_Variable.Reverse().ToArray`  
   
 * 移除陣列中的最後一個項目 Remove the last item of Array     
