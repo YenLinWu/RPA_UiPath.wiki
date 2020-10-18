@@ -11,9 +11,11 @@
 >> arr_Variable = `list_Variable.ToArray`     
       
 * 串連字串陣列的所有項目(且在每個項目之間使用指定的分隔符號) Concatenates all the elements of a string Array  
+e.g. {"A","B","C"} 陣列以 "\\" 串聯所有的項目後成為 "A\B\C" 字串  
 >> str_Variable = `String.Join( "\", arr_Variable )`   
   
-* 轉換字串陣列成為整數陣列 Convert string Array to integer Array
+* 轉換字串陣列成為整數陣列 Convert string Array to integer Array  
+e.g. {"1","2","3"} 陣列轉成 {1,2,3} 陣列  
 >> arr_IntArray = `Array.ConvertAll( arr_StringArray, Function(x) CInt(x.trim) )`   
   
 * 取得整數陣列中的最大值/最小值    
