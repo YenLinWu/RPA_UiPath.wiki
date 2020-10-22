@@ -1,5 +1,7 @@
-
-
+* 隨機產生一個整數 Generate random number  
+>> `New Random().Next( 下限, 上限 )`  
+>> e.g. `New Random().Next( 1, 10 )` 為隨機產生一個介在 1 到 10 的整數  
+  
 * 字串轉換成數值 String to Numeric  
 >> dbl_Number = `Convert.ToDouble( str_Number )`  
 >> int_Number = `Convert.ToInt16( str_Number )`  
