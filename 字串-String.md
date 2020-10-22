@@ -1,5 +1,7 @@
 * 字串長度 Length of the String   
 >> int_Length = `str_Variable.Length`  
+>> e.g. "ABCDE".`Length` -> 5  
+>> e.g. "ABCD E".`Length` -> 6  
   
 * 擷取部份字串 Get substring from a String   
 > (1) 透過 index 取得單一字串  
@@ -50,9 +52,9 @@
    
 * 判斷兩字串是否相同 Determine whether two String objects have the same value or not     
 >> `str_Variable1.Equals( str_Variable2 )`    
->> e.g. "ABC".Equals( "ABCDE" ) -> False (布林值)   
->> e.g. "ABC".Equals( "A B C" ) -> False (布林值)   
->> e.g. "ABC".Equals( "abc" ) -> False (布林值)    
+>> e.g. "ABC".`Equals`( "ABCDE" ) -> False (布林值)   
+>> e.g. "ABC".`Equals`( "A B C" ) -> False (布林值)   
+>> e.g. "ABC".`Equals`( "abc" ) -> False (布林值)    
 
 
 
