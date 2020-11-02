@@ -1,0 +1,76 @@
+假設 dt_DataTable 變數為下列資料表: 
+| Column1 | Column2 | Column3 | 
+|---:|---:|---:|
+|B|3|True|
+|A|2|True|
+|E|2|False|
+|C|4|True|
+|D|5|True|
+|A|1|False|
+  
+* 取得資料表的欄位名稱  Get the column names of DataTable    
+> e.g. 取得上列 dt_DataTable 的欄位名稱:  
+>> arr_ColumnNames = `(From dc In dt_DataTable.Columns.Cast(Of DataColumn) Select dc.ColumnName).ToArray`  
+
+* 取得資料表中部份欄位的資料  Get the partial columns in DataTable  
+> e.g. 取得 "Column1" 及 "Column3" 欄位中的資料:       
+>> dt_Subtable = `New DataView( dt_DataTable ).ToTable( False, {"Column3","Column1"} )`  
+>>> dt_Subtable =   
+>>> | Column3 | Column1 |
+>>> |---:|---:|
+>>> |True|B|
+>>> |True|A|
+>>> |False|E|
+>>> |True|C|
+>>> |True|D|
+>>> |False|A|
+
+* 濾出資料表中滿足特定條件的資料 Filter DataTable  
+> e.g. 篩選出 dt_DataTable 中 "Column2" 欄位大於 3 的資料:
+>> dt_FilterData = `dt_DataTable.AsEnumerable().Where( function(r) Convert.ToInt32(r("Column2")) > 3 ).CopyToDataTable`    
+>>> dt_FilterData =   
+>>> | Column1 | Column2 | Column3 | 
+>>> |---:|---:|---:|
+>>> |C|4|True|
+>>> |D|5|True|
+
+* 特定欄位排序 Sort the DataTable based on specific column  
+> e.g. 對 dt_DataTable 中的 "Column1" 欄位進行排序(由小到大):     
+>> dt_SortData = `(From row In dt_DataTable.Select Order By row("Column1") Select row).ToArray.CopyToDatatable`    
+>>> dt_SortData =   
+>>> | Column1 | Column2 | Column3 | 
+>>> |---:|---:|---:|
+>>> |A|2|True|
+>>> |A|1|False|
+>>> |B|3|True|
+>>> |C|4|True|
+>>> |D|5|True|
+>>> |E|2|False|
+>
+> e.g. 對 dt_DataTable 中的 "Column2" 欄位進行排序(由小到大):  
+>> dt_SortData = `(From row In dt_DataTable.Select Order By row("Column2") Select row).ToArray.CopyToDatatable`  
+>>> dt_SortData =   
+>>> | Column1 | Column2 | Column3 | 
+>>> |---:|---:|---:|
+>>> |A|1|False|
+>>> |A|2|True|
+>>> |E|2|False|
+>>> |B|3|True|
+>>> |C|4|True|
+>>> |D|5|True|
+>
+> e.g. 先對 dt_DataTable 中的 "Column1" 欄位進行排序(由小到大)，再對 "Column2" 欄位進行排序(由大到小):  
+>> dt_SortData = `(From row In dt_DataTable.AsEnumerable() Order By row("Column1"), row("Column2") Descending Select row).CopyToDataTable`  
+>>> dt_SortData =   
+>>> | Column1 | Column2 | Column3 | 
+>>> |---:|---:|---:|
+>>> |A|2|True|
+>>> |A|1|False|
+>>> |B|3|True|
+>>> |C|4|True|
+>>> |D|5|True|
+>>> |E|2|False|
+
+### References  
+ * [How to Filter Data Tables in UiPath Studio](https://www.uipath.com/community/rpa-community-blog/four-ways-to-filter-data-table-in-uipath-studio)  
+
