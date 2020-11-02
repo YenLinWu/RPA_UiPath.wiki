@@ -14,7 +14,7 @@
 e.g. {"A","B","C"} 陣列以 "\\" 串聯所有的項目後成為 "A\B\C" 字串  
 >> str_Variable = `String.Join( "\", arr_Variable )`   
   
-* 轉換字串陣列成為整數陣列 Convert string Array to integer Array  
+* 轉換字串型態的整數陣列成為整數型態的整數陣列 Convert string Array to integer Array  
 e.g. {"1","2","3"} 陣列轉成 {1,2,3} 陣列  
 >> arr_IntArray = `Array.ConvertAll( arr_StringArray, Function(x) CInt(x.trim) )`   
   
