@@ -36,7 +36,8 @@
 
 * 特定欄位排序 Sort the DataTable based on specific column  
 > e.g. 對 dt_DataTable 中的 "Column1" 欄位進行排序(由小到大):     
->> dt_SortData = `(From row In dt_DataTable.Select Order By row("Column1") Select row).ToArray.CopyToDatatable`    
+>> dt_SortData = `(From row In dt_DataTable.Select Order By row("Column1") Select row).ToArray.CopyToDatatable`  或   
+>> dt_SortData = `New DataView( dt_DataTable, "True", "Column1 asc", DataViewRowState.CurrentRows ).ToTable` 
 >>> dt_SortData =   
 >>> | Column1 | Column2 | Column3 | 
 >>> |---:|---:|---:|
@@ -48,7 +49,8 @@
 >>> |E|2|False|
 >
 > e.g. 對 dt_DataTable 中的 "Column2" 欄位進行排序(由小到大):  
->> dt_SortData = `(From row In dt_DataTable.Select Order By row("Column2") Select row).ToArray.CopyToDatatable`  
+>> dt_SortData = `(From row In dt_DataTable.Select Order By row("Column2") Select row).ToArray.CopyToDatatable` 或  
+>> dt_SortData = `New DataView( dt_DataTable, "True", "Column2 asc", DataViewRowState.CurrentRows ).ToTable` 
 >>> dt_SortData =   
 >>> | Column1 | Column2 | Column3 | 
 >>> |---:|---:|---:|
@@ -60,7 +62,8 @@
 >>> |D|5|True|
 >
 > e.g. 先對 dt_DataTable 中的 "Column1" 欄位進行排序(由小到大)，再對 "Column2" 欄位進行排序(由大到小):  
->> dt_SortData = `(From row In dt_DataTable.AsEnumerable() Order By row("Column1"), row("Column2") Descending Select row).CopyToDataTable`  
+>> dt_SortData = `(From row In dt_DataTable.AsEnumerable() Order By row("Column1"), row("Column2") Descending Select row).CopyToDataTable`  或   
+>> dt_SortData = `New DataView( dt_DataTable, "True", "Column1 asc, Column2 desc", DataViewRowState.CurrentRows ).ToTable`
 >>> dt_SortData =   
 >>> | Column1 | Column2 | Column3 | 
 >>> |---:|---:|---:|
