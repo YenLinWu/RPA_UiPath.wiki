@@ -61,6 +61,29 @@
 >>> |C|4|True|
 >>> |D|5|True|
 >
+> e.g. 對 dt_DataTable 中的 "Column2" 欄位進行排序(由小到大)後，且僅取出 "Column1" 的資料:   
+>> dt_SortData = `New DataView( dt_DataTable, "True", "Column2 asc", DataViewRowState.CurrentRows ).ToTable( False, {"Column1"} )` 
+>>> dt_SortData =   
+>>> | Column1 |
+>>> |---:|
+>>> |A|
+>>> |A|
+>>> |E|
+>>> |B|
+>>> |C|
+>>> |D|
+>> 若須排除重覆的資料   
+>> dt_SortData = `New DataView( dt_DataTable, "True", "Column2 asc", DataViewRowState.CurrentRows ).ToTable( True, {"Column1"} )` 
+>>> dt_SortData =   
+>>> | Column1 |
+>>> |---:|
+>>> |A|
+>>> |E|
+>>> |B|
+>>> |C|
+>>> |D|
+>
+>
 > e.g. 先對 dt_DataTable 中的 "Column1" 欄位進行排序(由小到大)，再對 "Column2" 欄位進行排序(由大到小):  
 >> dt_SortData = `(From row In dt_DataTable.AsEnumerable() Order By row("Column1"), row("Column2") Descending Select row).CopyToDataTable`  或   
 >> dt_SortData = `New DataView( dt_DataTable, "True", "Column1 asc, Column2 desc", DataViewRowState.CurrentRows ).ToTable`
@@ -73,6 +96,7 @@
 >>> |C|4|True|
 >>> |D|5|True|
 >>> |E|2|False|
+
 
 ### References  
  * [How to Filter Data Tables in UiPath Studio](https://www.uipath.com/community/rpa-community-blog/four-ways-to-filter-data-table-in-uipath-studio)  
