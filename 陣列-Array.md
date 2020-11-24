@@ -18,16 +18,21 @@ e.g. {"A","B","C"} 陣列以 "\\" 串聯所有的項目後成為 "A\B\C" 字串
 e.g. {"1","2","3"} 陣列轉成 {1,2,3} 陣列  
 >> arr_IntArray = `Array.ConvertAll( arr_StringArray, Function(x) CInt(x.trim) )`   
   
-* 取得整數陣列中的最大值/最小值    
+* 取得整數陣列中的最大值/最小值 Get the maximum/minimum item of an integer Array      
+e.g. {1,2,3} 整數陣列中的最大值為 3 及最小值為 1  
 >> 最大值 int_Max = `arr_IntArray.Max`  
 >> 最小值 int_Min = `arr_IntArray.Min` 
-    
+
+* 取得陣列中的最後一個元素 Get the last item of an Array   
+e.g. 從 {"A","B","C"} 陣列中取得最後一個元素 "C"       
+>> str_last = `arr_Variable( Ubound(arr_Variable) )`   
+        
 * 陣列反序 Reverse an Array   
 e.g. { "A", "B", "C", "D" } 陣列轉成 { "D", "C", "B", "A" } 陣列  
 >> arr_Variable = `arr_Variable.Reverse().ToArray`  
   
 * 移除陣列中的最後一個項目 Remove the last item of Array     
->> arr_Variable = arr_Variable.Take( arr_Variable.Count-1 ).ToArray  
+>> arr_Variable = `arr_Variable.Take( arr_Variable.Count-1 ).ToArray`  
   
 * 移除陣列中的第一個項目 Remove the first item of Array  
 >> arr_Variable = `arr_Variable.Skip(1).ToArray`   
