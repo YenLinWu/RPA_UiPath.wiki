@@ -15,7 +15,7 @@
 * 取得資料表的第一筆資料 Get the first row in the DataTable
 > e.g. 取得上列 dt_DataTable 的第一筆資料:  
 >> dr_FirstRow = `dt_DataTable.Rows(0)`  
->> arr_FirstRow = dr_FirstRow.ItemArray
+>> arr_FirstRow = dr_FirstRow.ItemArray  
 >> 註 : dr_FirstRow 的資料型態為 DataRow，透過 `.ItemArray` 轉換成陣列。
 
 * 取得資料表中部份欄位的資料  Get the partial columns in DataTable  
