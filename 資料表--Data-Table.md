@@ -12,6 +12,12 @@
 > e.g. 取得上列 dt_DataTable 的欄位名稱:  
 >> arr_ColumnNames = `(From dc In dt_DataTable.Columns.Cast(Of DataColumn) Select dc.ColumnName).ToArray`  
 
+* 取得資料表的第一筆資料 Get the first row in the DataTable
+> e.g. 取得上列 dt_DataTable 的第一筆資料:  
+>> dr_FirstRow = `dt_DataTable.Rows(0)`  
+>> arr_FirstRow = dr_FirstRow.ItemArray
+>> 註 : dr_FirstRow 的資料型態為 DataRow，透過 `.ItemArray` 轉換成陣列。
+
 * 取得資料表中部份欄位的資料  Get the partial columns in DataTable  
 > e.g. 取得 "Column1" 及 "Column3" 欄位中的資料:       
 >> dt_Subtable = `New DataView( dt_DataTable ).ToTable( False, {"Column3","Column1"} )`  
