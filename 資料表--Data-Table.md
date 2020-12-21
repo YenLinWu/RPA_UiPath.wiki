@@ -18,8 +18,13 @@
 >> arr_FirstRow = dr_FirstRow.ItemArray  
 >> 註 : dr_FirstRow 的資料型態為 DataRow，透過 `.ItemArray` 轉換成陣列。
 
+* 取得資料表中某一個欄位的資料 Get one column in DataTable and convert it to Array 
+> e.g. 取得上列 dt_DataTable 的第一欄資料:
+>> arr_ColumnData = `dt_DataTable.AsEnumerable().Select( Function(x) x.Field(Of String)("Column1").ToString ).ToArray`
+>>> arr_ColumnData = string[6] { "B", "A", "E", "C", "D", "A" }
+
 * 取得資料表中部份欄位的資料  Get the partial columns in DataTable  
-> e.g. 取得 "Column1" 及 "Column3" 欄位中的資料:       
+> e.g. 取得上列 dt_DataTable 中 "Column1" 及 "Column3" 欄位中的資料:       
 >> dt_Subtable = `New DataView( dt_DataTable ).ToTable( False, {"Column3","Column1"} )`  
 >>> dt_Subtable =   
 >>> | Column3 | Column1 |
