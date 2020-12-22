@@ -8,9 +8,21 @@
 |D|5|True|
 |A|1|False|
   
-* 取得資料表的欄位名稱  Get the column names of DataTable    
+* 取得資料表的欄位名稱 Get the column names of DataTable    
 > e.g. 取得上列 dt_DataTable 的欄位名稱:  
 >> arr_ColumnNames = `(From dc In dt_DataTable.Columns.Cast(Of DataColumn) Select dc.ColumnName).ToArray`  
+
+* 變更資料表的欄位名稱 Rename a column name of DataTable
+> e.g. 將上列 dt_DataTable 的 "Column1" 欄位變更欄名成 "Name":
+>> `dt_DataTable.Columns("Column1").ColumnName` = "Name"
+>> | Name | Column2 | Column3 | 
+>> |---:|---:|---:|
+>> |B|3|True|
+>> |A|2|True|
+>> |E|2|False|
+>> |C|4|True|
+>> |D|5|True|
+>> |A|1|False|
 
 * 取得資料表的第一筆資料 Get the first row in the DataTable
 > e.g. 取得上列 dt_DataTable 的第一筆資料:  
