@@ -4,7 +4,31 @@
 * 產生一連續整數序列的列表 Generate a list of integer numbers within a specified range  
 >> list_Sequence = `Enumerable.Range( int_StarNum, int_Count ).[Select]( Function(x) Convert.ToInt32(x) ).ToList`  
 >>> e.g. 產生一個整數列表 list_Sequence 為 { 2, 3, 4, 5, 6 }  
->>> list_Sequence = `Enumerable.Range( 2, 5 ).[Select]( Function(x) Convert.ToInt32(x) ).ToList`
+>>> list_Sequence = `Enumerable.Range( 2, 5 ).[Select]( Function(x) Convert.ToInt32(x) ).ToList`  
   
-
-
+假設 dt_DataTable 變數為下列資料表: 
+| Column1 | Column2 | Column3 | 
+|---:|---:|---:|
+|Name|Number|OK|  
+|B|3|True|
+|A|2|True|
+|E|2|False|
+|C|4|True|
+|D|5|True|
+|A|1|False|
+  
+* 變更資料表的欄位名稱 Change column names of a DataTable     
+> e.g. 將第一筆資料調整為資料表的欄位名稱    
+>> Step 1 : list_ColumnNames = Split( String.join( ",",  dt_DataTable(0).itemArray ), "," ).ToList  
+>> Step 2 : 使用 'Remove Data Row' 元件刪除第一筆資料  
+>> Step 3 : For Each item in list_ColumnNames  
+>> &emsp;&emsp;&emsp;&emsp; dt_DataTable.Columns( "Column"+(int_Index+1).ToString ).ColumnName = item      
+>> &emsp;&emsp;&emsp; 註 : int_Index 變數為 For Each 的 Output 變數   
+>> |Name|Number|OK|    
+>> |---:|---:|---:|  
+>> |B|3|True|
+>> |A|2|True|
+>> |E|2|False|
+>> |C|4|True|
+>> |D|5|True|
+>> |A|1|False|
