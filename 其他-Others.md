@@ -19,7 +19,7 @@
   
 * 變更資料表的欄位名稱 Change column names of a DataTable     
 > e.g. 將第一筆資料調整為資料表的欄位名稱    
->> Step 1 : list_ColumnNames = Split( String.join( ",",  dt_DataTable(0).itemArray ), "," ).ToList  
+>> Step 1 : list_ColumnNames = Split( String.join( ",",  dt_DataTable.Rows(0).itemArray ), "," ).ToList  
 >> Step 2 : 使用 'Remove Data Row' 元件刪除第一筆資料  
 >> Step 3 : For Each item in list_ColumnNames   
 >> &emsp;&emsp;&emsp;&emsp; int_Index = int_Index + 1    
