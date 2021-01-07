@@ -23,7 +23,7 @@
 >> Step 2 : 使用 'Remove Data Row' 元件刪除第一筆資料  
 >> Step 3 : For Each item in list_ColumnNames   
 >> &emsp;&emsp;&emsp;&emsp; int_Index = int_Index + 1    
->> &emsp;&emsp;&emsp;&emsp; dt_DataTable.Columns( "Column"+(int_Index+1).ToString ).ColumnName = item      
+>> &emsp;&emsp;&emsp;&emsp; dt_DataTable.Columns( "Column"+int_Index.ToString ).ColumnName = item      
 >> &emsp;&emsp;&emsp; 註 : int_Index 變數為 For Each 的 Output 變數   
 >> |Name|Number|OK|    
 >> |---:|---:|---:|  
