@@ -12,8 +12,22 @@
 * 自定義日期時間 Create the DateTime variable
 > e.g. 自訂日期時間 11/12/2020 10:23:20  
 >> datetime_Var = `New Datetime( 2020, 11, 12, 10, 23, 20 )`   
+
+* 日期序列值轉換成日期格式 Convert OA date value to date time  
+> e.g. 日期序列值 "44197" => "2021/01/01"
+>> str_OADate = "44197"  
+>> datetime_Var = `DateTime.FromOADate( Convert.ToDouble( str_OADate ) ).ToString("yyyy/MM/dd")` 
+
+* 日期格式轉換成日期序列值 Convert date time to OA date value     
+> e.g. 日期格式 "2021/01/01" => "44197"
+>> datetime_Var = `New Datetime( 2021, 1, 11 )`  
+>> str_OADate = `datetime_Var.ToOADate.ToString`
   
-* 實作範例  
+### References  
+ * [DateTime.FromOADate(Double) Method](https://docs.microsoft.com/en-us/dotnet/api/system.datetime.fromoadate?view=netframework-4.7.2)
+ * [DateTime.ToOADate Method](https://docs.microsoft.com/en-us/dotnet/api/system.datetime.tooadate?view=netframework-4.7.2)  
+
+### 實作範例  
   
 1. 系統執行日的前一年(民國年)  
 > e.g. 2020/11/12 => 108    
