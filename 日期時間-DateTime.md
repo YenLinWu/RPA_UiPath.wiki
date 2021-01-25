@@ -20,7 +20,7 @@
 
 * 日期格式轉換成日期序列值 Convert date time to OA date value     
 > e.g. 日期格式 "2021/01/01" => "44197"
->> datetime_Var = `New Datetime( 2021, 1, 11 )`  
+>> datetime_Var = `New Datetime( 2021, 1, 1 )`  
 >> str_OADate = `datetime_Var.ToOADate.ToString`
   
 ### References  
