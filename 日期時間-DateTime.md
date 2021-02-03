@@ -57,7 +57,7 @@
 > e.g. 2020/11/12 => 1091231  
 >> str_LastYearEnd = `New Datetime( Now.Year-1912, 12, 31 ).ToString("yyyMMdd")`  
 
-6. 系統執行日的次月 5日(民國年月日)  
+7. 系統執行日的次月 5日(民國年月日)  
 > e.g. 執行日 2021/2/3 => 1100305  
 >> str_NextMonth5 = `New Datetime( Now.AddMonths(1).Year-1911, Now.AddMonths(1).Month, 5 ).ToString("yyyMMdd")`  
 
