@@ -1,5 +1,8 @@
 * 取得資料夾中所有的檔案路徑 Get a list of files from a Working Directory     
 >> arr_AllFiles = `Directory.GetFiles( str_FolderPath )`  
+>> * 取得資料夾中所有的檔案名稱( 包含副檔名 )  
+>> arr_FileName = `( From item In arr_AllFiles Select Path.GetFilename( item )  ).ToArray`
+
 
 * 刪除資料夾中所有的檔案 Delete multiple files in a Working Directory   
 >> 使用 Invoke Code 元件 :     
