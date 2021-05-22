@@ -13,6 +13,19 @@
 >> list_Sequence = `Enumerable.Range( int_StarNum, int_Count ).[Select]( Function(x) Convert.ToInt32(x) ).ToList`  
 >>> e.g. 產生一個整數列表 list_Sequence 為 { 2, 3, 4, 5, 6 }  
 >>> list_Sequence = `Enumerable.Range( 2, 5 ).[Select]( Function(x) Convert.ToInt32(x) ).ToList`  
+
+* 刪除字串內容中的換行及多餘空白 Delete new line and unwanted space of text    
+>> str_Text = `String.join( " ", str_Text.Split( {Environment.NewLine,vbcrlf,vblf," ",vbtab,vbcr,vbNewLine}, StringSplitOptions.RemoveEmptyEntries ) )`  
+>>> e.g. 將下列文字刪除換行及多餘的空白  
+>>> str_Text =      
+>>> "            
+>>>                                             WHT applies to certain payments made to foreign organisations and individuals undertaking business or earning income sourced from Vietnam, regardless of the residency status.                                            
+>>>                                             WHT rates are nil for dividends. For interest and royalties, please refer to Vietnam's Corporate summary.      
+>>>                                 "  
+>>>> str_Text = `String.join( " ", str_Text.Split({Environment.NewLine,vbcrlf,vblf," ",vbtab,vbcr,vbNewLine},StringSplitOptions.RemoveEmptyEntries) )`  
+>>>> Output :    
+>>>> "WHT applies to certain payments made to foreign organisations and individuals undertaking business or earning income sourced from Vietnam, regardless of the residency status. WHT rates are nil for dividends. For interest and royalties, please refer to Vietnam's Corporate summary."
+
   
 假設 dt_DataTable 變數為下列資料表: 
 | Column1 | Column2 | Column3 | 
